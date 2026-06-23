@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GameLauncher.ViewModels"
+        xmlns:converters="using:GameLauncher.Converters"
+        x:Class="GameLauncher.Views.GameDetailsWindow"
+        Title="Подробности игры"
+        Width="600" Height="500"
+        WindowStartupLocation="CenterOwner"
+        Background="#2a2a2a">
+
+    <Window.Resources>
+        <converters:ImagePathConverter x:Key="ImagePathConverter"/>
+    </Window.Resources>
+
+    <Design.DataContext>
+        <vm:GameDetailsWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" CornerRadius="12" Background="#2a2a2a"
+                Height="200" ClipToBounds="True"
+                IsVisible="{Binding HasImage}" Margin="0,0,0,15">
+            <Image Source="{Binding ImagePath, Converter={StaticResource ImagePathConverter}}"
+                   Stretch="UniformToFill"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="Bold" Foreground="White" Margin="0,0,0,8"/>
+                <Border CornerRadius="10" Background="#6c5ce7"
+                        HorizontalAlignment="Left" Padding="10,4" Margin="0,0,0,15">
+                    <TextBlock Text="{Binding Genre}" Foreground="White"/>
+                </Border>
+
+                <TextBlock Margin="0,0,0,5" FontWeight="Bold" Foreground="White">Путь к файлу:</TextBlock>
+                <TextBlock Text="{Binding ExecutablePath}" Foreground="Gray"
+                           TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock FontWeight="Bold" Foreground="White">Последний запуск:</TextBlock>
+                        <TextBlock Text="{Binding LastLaunchDate}" Foreground="Gray"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock FontWeight="Bold" Foreground="White">Количество запусков:</TextBlock>
+                        <TextBlock Text="{Binding LaunchCount}" Foreground="Gray"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Margin="0,0,0,5" FontWeight="Bold" Foreground="White">Заметка:</TextBlock>
+                <Border Background="#3a3a3a" CornerRadius="8" Padding="10">
+                    <TextBlock Text="{Binding Note}" TextWrapping="Wrap" Foreground="White"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="Закрыть"
+                HorizontalAlignment="Right" Width="120"
+                Click="OnClose"/>
+    </Grid>
+</Window>

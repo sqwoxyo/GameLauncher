@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GameLauncher.ViewModels"
+        x:Class="GameLauncher.Views.AddEditGameWindow"
+        Title="{Binding Title}"
+        Width="500" Height="550"
+        WindowStartupLocation="CenterOwner"
+        Background="#2a2a2a">
+
+    <Design.DataContext>
+        <vm:AddEditGameWindowViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20">
+        <TextBlock Text="Название игры" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+        <TextBox Text="{Binding Name}" Watermark="Введите название"
+                 Background="#3a3a3a" Foreground="White" Margin="0,0,0,15"/>
+
+        <TextBlock Text="Жанр" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+        <ComboBox ItemsSource="{x:Static vm:AddEditGameWindowViewModel.Genres}"
+                  SelectedItem="{Binding Genre}"
+                  Background="#3a3a3a" Foreground="White" Margin="0,0,0,15"/>
+
+        <TextBlock Text="Путь к исполняемому файлу (.exe)" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+        <Grid Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding ExecutablePath}"
+                     Watermark="C:\Games\game.exe"
+                     Background="#3a3a3a" Foreground="White" Margin="0,0,10,0"/>
+            <Button Grid.Column="1" Content="Обзор..."
+                    Click="OnBrowseExecutable" Width="100"/>
+        </Grid>
+
+        <TextBlock Text="Путь к изображению" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+        <Grid Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Text="{Binding ImagePath}"
+                     Watermark="C:\Games\cover.jpg"
+                     Background="#3a3a3a" Foreground="White" Margin="0,0,10,0"/>
+            <Button Grid.Column="1" Content="Обзор..."
+                    Click="OnBrowseImage" Width="100"/>
+        </Grid>
+
+        <TextBlock Text="Заметка" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+        <TextBox Text="{Binding Note}" Watermark="Ваши заметки..."
+                 AcceptsReturn="True" Height="80"
+                 Background="#3a3a3a" Foreground="White" Margin="0,0,0,15"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="✓ Сохранить"
+                    Command="{Binding SaveCommand}"
+                    Classes="accentButton" Margin="0,0,5,0"/>
+            <Button Grid.Column="1" Content="Отмена"
+                    Command="{Binding CancelCommand}" Margin="5,0,0,0"/>
+        </Grid>
+    </StackPanel>
+</Window>

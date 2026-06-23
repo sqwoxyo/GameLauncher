@@ -1,0 +1,92 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GameLauncher.ViewModels"
+        xmlns:controls="using:GameLauncher.Views.Controls"
+        x:Class="GameLauncher.Views.MainWindow"
+        Title="🎮 Game Launcher"
+        Width="1200" Height="800"
+        Background="#2a2a2a"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель: Поиск и фильтры -->
+        <Border Grid.Row="0" Background="#1a1a1a" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" 
+                         Text="{Binding SearchText}"
+                         Watermark="🔍 Поиск игры..."
+                         Background="#3a3a3a"
+                         Foreground="White"
+                         CornerRadius="8"
+                         Margin="0,0,15,0"/>
+
+                <TextBlock Grid.Column="1" 
+                           Text="Жанр:"
+                           VerticalAlignment="Center" 
+                           Foreground="White"
+                           Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="2" 
+                          Width="150"
+                          ItemsSource="{x:Static vm:MainWindowViewModel.Genres}"
+                          SelectedItem="{Binding SelectedGenre}"
+                          Background="#3a3a3a"
+                          Foreground="White"
+                          Margin="0,0,15,0"/>
+
+                <ComboBox Grid.Column="3" 
+                          Width="180"
+                          ItemsSource="{x:Static vm:MainWindowViewModel.SortOptions}"
+                          SelectedItem="{Binding SortBy}"
+                          Background="#3a3a3a"
+                          Foreground="White"/>
+            </Grid>
+        </Border>
+
+        <!-- Панель кнопок действий -->
+        <Border Grid.Row="1" 
+                Background="#1a1a1a" 
+                Padding="15,10"
+                BorderBrush="#3a3a3a"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="+ Добавить игру"
+                        Command="{Binding AddGameCommand}"
+                        Classes="accentButton"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Список игр -->
+        <ScrollViewer Grid.Row="2" Background="#2a2a2a">
+            <ItemsControl ItemsSource="{Binding FilteredGames}"
+                          Margin="20">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" Spacing="15"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:GameCardControl Width="1140"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>
